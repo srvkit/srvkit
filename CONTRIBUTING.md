@@ -1,10 +1,8 @@
-[< Back](./README.md)
+# Contributing Guide
 
-# Contributing to srvkit
+Thanks for your interest!
 
-Thanks for your interest in contributing!
-
-This is a guideline for contributing to srvkit.
+This guide explains how to contribute to this repository.
 
 ## Before the Contribution
 
@@ -12,73 +10,23 @@ Please install the following dependencies:
 
 | Dependencies                                   | Description                            |
 | ---------------------------------------------- | -------------------------------------- |
-| [Node.js](https://nodejs.org/en)               | JavaScript runtime                     |
-| [pnpm](https://pnpm.io/)                       | Package manager for Node.js            |
+| [Node.js](https://nodejs.org)                  | JavaScript runtime                     |
+| [pnpm](https://pnpm.io)                        | Package manager for Node.js            |
 | [just](https://just.systems)                   | Command runner                         |
-| [ls-lint](https://ls-lint.org/)                | Linting tool for directories and files |
+| [ls-lint](https://ls-lint.org)                 | Linting tool for directories and files |
 | [typos-cli](https://github.com/crate-ci/typos) | Spell checker                          |
 
 ## Commands
 
-The following commands are available:
-
-### Installing
-
-This command will install Node.js dependencies.
+Check the available commands with the following command:
 
 ```sh
-just i
-```
-
-### Formatting
-
-This command will format the code.
-
-```sh
-just fmt
-```
-
-### Linting
-
-This command will lint the code.
-
-```sh
-just lint
-```
-
-### Building
-
-This command will build the code.
-
-```sh
-just build
-```
-
-### Checking
-
-This command will do linting, formatting and building.
-
-```sh
-just check
-```
-
-### Cleaning
-
-This command will clean the unnecessary files.
-
-```sh
-just clean
-```
-
-This command will clean all unnecessary files including the `node_modules` directory.
-
-```sh
-just clean-all
+just
 ```
 
 ## Committing
 
-When committing changes to the code, use the following prefixes:
+Use these prefixes in commit messages:
 
 - `chore`: updates in dependencies/tools
 - `build`: changes to the build system
