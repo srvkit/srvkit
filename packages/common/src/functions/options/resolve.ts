@@ -23,13 +23,10 @@ const getDefaultOptions = (
     };
 };
 
-const ENTRY_DEFAULT: string[] = [
-    "./src/index.ts",
-    "./src/index.js",
-];
+const ENTRY_DEFAULT: string[] = ["./src/index.ts", "./src/index.js"];
 
 const getEntry = (cwd: string, entry?: string): string => {
-    if (!entry) {
+    if (entry === void 0 || entry === "") {
         for (const ent of ENTRY_DEFAULT) {
             if (Fs.existsSync(Path.resolve(cwd, ent))) {
                 entry = ent;
@@ -37,7 +34,7 @@ const getEntry = (cwd: string, entry?: string): string => {
             }
         }
 
-        if (!entry) {
+        if (entry === void 0 || entry === "") {
             throw new Error("No entry file found");
         }
     }

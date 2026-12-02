@@ -16,7 +16,7 @@ please refer to the [documentation](https://srvkit.github.io).
 
 ## Contributing
 
-For contributing, 
+For contributing,
 please refer to the [contributing guide](./CONTRIBUTING.md).
 
 ## License

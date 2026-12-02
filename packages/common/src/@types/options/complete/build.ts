@@ -33,8 +33,8 @@ type CompleteBuildPublicOptions = {
     /**
      * Whether to copy the public directory to the output directory.
      *
-     * When this is `true`, the public directory will be copied
-     * into the directory with same name inside the output directory.
+     * When this is `true`, the public directory will be copied into the
+     * directory with same name inside the output directory.
      *
      * By default, it is `false`.
      */
@@ -46,8 +46,8 @@ type CompleteBuildPublicOptions = {
      */
     from: string;
     /**
-     * The destination directory for the public directory
-     * inside the output directory.
+     * The destination directory for the public directory inside the output
+     * directory.
      *
      * By default, it is the value from `from` option.
      */

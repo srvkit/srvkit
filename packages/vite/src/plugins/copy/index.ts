@@ -65,9 +65,7 @@ const copyPlugin = (opts: ResolvedOptions): Plugin[] => {
         };
     }
 
-    return [
-        copy(copyOptions) as Plugin,
-    ];
+    return [copy(copyOptions) as Plugin];
 };
 
 export { copyPlugin };

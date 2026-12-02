@@ -3,25 +3,28 @@
     "version": "0.3.0",
     "description": "A toolkit for building APIs",
     "keywords": [
+        "javascript",
+        "js",
         "srvkit",
         "srvx",
         "ts",
-        "typescript",
-        "js",
-        "javascript"
+        "typescript"
     ],
     "homepage": "https://github.com/srvkit/srvkit",
     "bugs": "https://github.com/srvkit/srvkit/issues",
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/srvkit/srvkit.git",
-        "directory": "packages/common"
-    },
     "license": "MIT",
     "author": {
         "name": "Alpheus",
         "email": "contact@alphe.us"
     },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/srvkit/srvkit.git",
+        "directory": "packages/common"
+    },
+    "files": [
+        "dist"
+    ],
     "exports": {
         "./@types/options/complete": {
             "types": "./dist/@types/options/complete/index.d.ts",
@@ -53,9 +56,6 @@
         },
         "./package.json": "./package.json"
     },
-    "files": [
-        "dist"
-    ],
     "dependencies": {
         "consola": "^3.4.0",
         "envkist": "~0.2.0",

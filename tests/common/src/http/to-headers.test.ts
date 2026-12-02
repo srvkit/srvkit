@@ -16,17 +16,12 @@ describe("toHeaders", (): void => {
 
     it("appends all values for array headers", (): void => {
         const headers: Record<string, string | string[]> = {
-            "set-cookie": [
-                "a=1",
-                "b=2",
-            ],
+            "set-cookie": ["a=1", "b=2"],
         };
 
         const result: Headers = toHeaders(headers);
 
-        const values: string[] = result.getSetCookie?.() ?? [
-            result.get("set-cookie") ?? "",
-        ];
+        const values: string[] = result.getSetCookie();
 
         expect(values).toHaveLength(2);
         expect(values).toContain("a=1");
@@ -44,9 +39,7 @@ describe("toHeaders", (): void => {
 
         const result: Headers = toHeaders(headers);
 
-        const keys: string[] = [
-            ...result.keys(),
-        ];
+        const keys: string[] = [...result.keys()];
 
         expect(keys).not.toContain(":method");
         expect(keys).not.toContain(":path");
@@ -58,7 +51,7 @@ describe("toHeaders", (): void => {
     it("skips undefined values", (): void => {
         const headers: Record<string, string | undefined> = {
             host: "localhost",
-            accept: undefined,
+            accept: void 0,
         };
 
         const result: Headers = toHeaders(headers);
@@ -69,11 +62,7 @@ describe("toHeaders", (): void => {
 
     it("skips undefined items in array values", (): void => {
         const headers: Record<string, (string | undefined)[]> = {
-            "x-multi": [
-                "a",
-                undefined,
-                "b",
-            ],
+            "x-multi": ["a", void 0, "b"],
         };
 
         // @ts-expect-error
@@ -85,8 +74,6 @@ describe("toHeaders", (): void => {
     it("returns empty headers for empty input", (): void => {
         const result: Headers = toHeaders({});
 
-        expect([
-            ...result.entries(),
-        ]).toHaveLength(0);
+        expect([...result.entries()]).toHaveLength(0);
     });
 });

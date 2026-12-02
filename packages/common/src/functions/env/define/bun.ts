@@ -1,12 +1,16 @@
 import type { DefinedEnv, DefineEnvOptions } from "#/functions/env/define/node";
 
-interface BunEnv {
+export {
+    type DefinedEnv,
+    type DefineEnvOptions,
+} from "#/functions/env/define/node";
+type BunEnv = {
     NODE_ENV: string | undefined;
-}
+};
 
-interface Bun {
+type Bun = {
     env: BunEnv;
-}
+};
 
 declare global {
     var Bun: Bun;
@@ -26,5 +30,4 @@ const defineEnv = (options: DefineEnvOptions): DefinedEnv => {
     };
 };
 
-export type { DefinedEnv, DefineEnvOptions };
 export { defineEnv };

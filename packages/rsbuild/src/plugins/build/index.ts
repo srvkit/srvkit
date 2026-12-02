@@ -166,7 +166,9 @@ const buildPlugin = (opts: ResolvedOptions): RsbuildPlugin => {
                 (config, { mergeConfig }): Rspack.Configuration => {
                     const overrideConfig: Rspack.Configuration = {
                         resolve: {
-                            /** @see https://rspack.rs/config/resolve#extend-default-value */
+                            /**
+                             * @see https://rspack.rs/config/resolve#extend-default-value
+                             */
                             conditionNames: [
                                 opts.runtime,
                                 "...", // Default values

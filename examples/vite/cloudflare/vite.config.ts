@@ -4,8 +4,5 @@ import { cloudflareWorkersPreset } from "@srvkit/vite/presets";
 import { defineConfig } from "vite";
 
 export default defineConfig({
-    plugins: [
-        cloudflare(),
-        srvkit(cloudflareWorkersPreset()),
-    ],
+    plugins: [cloudflare(), srvkit(cloudflareWorkersPreset())],
 });

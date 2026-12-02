@@ -33,13 +33,13 @@ const PORT_HMR_ERROR: number = 3085;
 const PORT_HMR_COMPILE_ERROR: number = 3086;
 
 describe("rsbuild dev plugin", (): void => {
-    let devServer: RsbuildDevServer;
+    let devServer: RsbuildDevServer | undefined;
 
     afterEach(async (): Promise<void> => {
         if (devServer !== void 0) {
             await devServer.close();
 
-            devServer = void 0 as unknown as RsbuildDevServer;
+            devServer = void 0;
         }
     });
 
@@ -65,9 +65,7 @@ describe("rsbuild dev plugin", (): void => {
         const rsbuild: RsbuildInstance = await createRsbuild({
             cwd: tempDir,
             rsbuildConfig: {
-                plugins: [
-                    devPlugin(opts),
-                ],
+                plugins: [devPlugin(opts)],
                 logLevel: "silent",
             },
         });
@@ -79,8 +77,8 @@ describe("rsbuild dev plugin", (): void => {
         devServer = result.server;
 
         const response: FetchLocalResult = await waitFor(
-            (): Promise<FetchLocalResult> =>
-                fetchLocal({
+            async (): Promise<FetchLocalResult> =>
+                await fetchLocal({
                     port: result.port,
                 }),
             (res: FetchLocalResult): boolean => res.status === 200,
@@ -92,7 +90,7 @@ describe("rsbuild dev plugin", (): void => {
 
         expect(response.status).toBe(200);
         expect(response.body).toContain("Hello from dev!");
-    }, 15000);
+    }, 15_000);
 
     it("starts dev server on custom port", async (): Promise<void> => {
         const tempDir: string = createFixture(BASE_DIR, "dev-port", {
@@ -116,9 +114,7 @@ describe("rsbuild dev plugin", (): void => {
         const rsbuild: RsbuildInstance = await createRsbuild({
             cwd: tempDir,
             rsbuildConfig: {
-                plugins: [
-                    devPlugin(opts),
-                ],
+                plugins: [devPlugin(opts)],
                 logLevel: "silent",
             },
         });
@@ -130,8 +126,8 @@ describe("rsbuild dev plugin", (): void => {
         devServer = result.server;
 
         const response: FetchLocalResult = await waitFor(
-            (): Promise<FetchLocalResult> =>
-                fetchLocal({
+            async (): Promise<FetchLocalResult> =>
+                await fetchLocal({
                     port: result.port,
                 }),
             (res: FetchLocalResult): boolean => res.status === 200,
@@ -143,7 +139,7 @@ describe("rsbuild dev plugin", (): void => {
 
         expect(response.status).toBe(200);
         expect(response.body).toContain("Custom port!");
-    }, 15000);
+    }, 15_000);
 
     it("reloads handler on file change", async (): Promise<void> => {
         const tempDir: string = createFixture(BASE_DIR, "dev-hmr", {
@@ -167,9 +163,7 @@ describe("rsbuild dev plugin", (): void => {
         const rsbuild: RsbuildInstance = await createRsbuild({
             cwd: tempDir,
             rsbuildConfig: {
-                plugins: [
-                    devPlugin(opts),
-                ],
+                plugins: [devPlugin(opts)],
                 logLevel: "silent",
             },
         });
@@ -181,8 +175,8 @@ describe("rsbuild dev plugin", (): void => {
         devServer = result.server;
 
         const response1: FetchLocalResult = await waitFor(
-            (): Promise<FetchLocalResult> =>
-                fetchLocal({
+            async (): Promise<FetchLocalResult> =>
+                await fetchLocal({
                     port: result.port,
                 }),
             (res: FetchLocalResult): boolean => res.status === 200,
@@ -207,21 +201,21 @@ describe("rsbuild dev plugin", (): void => {
         );
 
         const response2: FetchLocalResult = await waitFor(
-            (): Promise<FetchLocalResult> =>
-                fetchLocal({
+            async (): Promise<FetchLocalResult> =>
+                await fetchLocal({
                     port: result.port,
                 }),
             (res: FetchLocalResult): boolean =>
                 res.body.includes("Updated response!"),
             {
-                timeout: 10000,
+                timeout: 10_000,
                 interval: 50,
             },
         );
 
         expect(response2.status).toBe(200);
         expect(response2.body).toContain("Updated response!");
-    }, 15000);
+    }, 15_000);
 
     it("reloads middleware on file change", async (): Promise<void> => {
         const tempDir: string = createFixture(BASE_DIR, "dev-hmr-middleware", {
@@ -254,9 +248,7 @@ describe("rsbuild dev plugin", (): void => {
         const rsbuild: RsbuildInstance = await createRsbuild({
             cwd: tempDir,
             rsbuildConfig: {
-                plugins: [
-                    devPlugin(opts),
-                ],
+                plugins: [devPlugin(opts)],
                 logLevel: "silent",
             },
         });
@@ -268,14 +260,14 @@ describe("rsbuild dev plugin", (): void => {
         devServer = result.server;
 
         const response1: FetchLocalResult = await waitFor(
-            (): Promise<FetchLocalResult> =>
-                fetchLocal({
+            async (): Promise<FetchLocalResult> =>
+                await fetchLocal({
                     port: result.port,
                 }),
             (res: FetchLocalResult): boolean =>
                 res.headers.get("x-mw-version") === "v1",
             {
-                timeout: 10000,
+                timeout: 10_000,
                 interval: 50,
             },
         );
@@ -304,21 +296,21 @@ describe("rsbuild dev plugin", (): void => {
         );
 
         const response2: FetchLocalResult = await waitFor(
-            (): Promise<FetchLocalResult> =>
-                fetchLocal({
+            async (): Promise<FetchLocalResult> =>
+                await fetchLocal({
                     port: result.port,
                 }),
             (res: FetchLocalResult): boolean =>
                 res.headers.get("x-mw-version") === "v2",
             {
-                timeout: 10000,
+                timeout: 10_000,
                 interval: 50,
             },
         );
 
         expect(response2.status).toBe(200);
         expect(response2.headers.get("x-mw-version")).toBe("v2");
-    }, 20000);
+    }, 20_000);
 
     it("reloads error handler on file change", async (): Promise<void> => {
         const tempDir: string = createFixture(BASE_DIR, "dev-hmr-error", {
@@ -345,9 +337,7 @@ describe("rsbuild dev plugin", (): void => {
         const rsbuild: RsbuildInstance = await createRsbuild({
             cwd: tempDir,
             rsbuildConfig: {
-                plugins: [
-                    devPlugin(opts),
-                ],
+                plugins: [devPlugin(opts)],
                 logLevel: "silent",
             },
         });
@@ -359,13 +349,13 @@ describe("rsbuild dev plugin", (): void => {
         devServer = result.server;
 
         const response1: FetchLocalResult = await waitFor(
-            (): Promise<FetchLocalResult> =>
-                fetchLocal({
+            async (): Promise<FetchLocalResult> =>
+                await fetchLocal({
                     port: result.port,
                 }),
             (res: FetchLocalResult): boolean => res.body.includes("err-v1"),
             {
-                timeout: 10000,
+                timeout: 10_000,
                 interval: 50,
             },
         );
@@ -388,20 +378,20 @@ describe("rsbuild dev plugin", (): void => {
         );
 
         const response2: FetchLocalResult = await waitFor(
-            (): Promise<FetchLocalResult> =>
-                fetchLocal({
+            async (): Promise<FetchLocalResult> =>
+                await fetchLocal({
                     port: result.port,
                 }),
             (res: FetchLocalResult): boolean => res.body.includes("err-v2"),
             {
-                timeout: 10000,
+                timeout: 10_000,
                 interval: 50,
             },
         );
 
         expect(response2.status).toBe(500);
         expect(response2.body).toContain("err-v2");
-    }, 20000);
+    }, 20_000);
 
     it("keeps old handler on compile error and resumes after fix", async (): Promise<void> => {
         const tempDir: string = createFixture(
@@ -429,9 +419,7 @@ describe("rsbuild dev plugin", (): void => {
         const rsbuild: RsbuildInstance = await createRsbuild({
             cwd: tempDir,
             rsbuildConfig: {
-                plugins: [
-                    devPlugin(opts),
-                ],
+                plugins: [devPlugin(opts)],
                 logLevel: "silent",
             },
         });
@@ -443,13 +431,13 @@ describe("rsbuild dev plugin", (): void => {
         devServer = result.server;
 
         const response1: FetchLocalResult = await waitFor(
-            (): Promise<FetchLocalResult> =>
-                fetchLocal({
+            async (): Promise<FetchLocalResult> =>
+                await fetchLocal({
                     port: result.port,
                 }),
             (res: FetchLocalResult): boolean => res.status === 200,
             {
-                timeout: 10000,
+                timeout: 10_000,
                 interval: 50,
             },
         );
@@ -474,7 +462,9 @@ describe("rsbuild dev plugin", (): void => {
             ].join("\n"),
         );
 
-        await new Promise((resolve) => setTimeout(resolve, 2000));
+        await new Promise<void>((resolve): void => {
+            setTimeout(resolve, 2000);
+        });
 
         const response2: FetchLocalResult = await fetchLocal({
             port: result.port,
@@ -496,21 +486,21 @@ describe("rsbuild dev plugin", (): void => {
         );
 
         const response3: FetchLocalResult = await waitFor(
-            (): Promise<FetchLocalResult> =>
-                fetchLocal({
+            async (): Promise<FetchLocalResult> =>
+                await fetchLocal({
                     port: result.port,
                 }),
             (res: FetchLocalResult): boolean =>
                 res.body.includes("recovered handler"),
             {
-                timeout: 15000,
+                timeout: 15_000,
                 interval: 50,
             },
         );
 
         expect(response3.status).toBe(200);
         expect(response3.body).toContain("recovered handler");
-    }, 30000);
+    }, 30_000);
 
     afterAll((): void => {
         cleanupFixture(BASE_DIR, "dev-basic");

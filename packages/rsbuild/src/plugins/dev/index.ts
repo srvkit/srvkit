@@ -92,6 +92,16 @@ const createDevVirtualEntryCode = (opts: ResolvedOptions): string => {
     return code;
 };
 
+// Dynamic import returns `any`; narrow it once at the boundary.
+const importServerOptions = async (path: string): Promise<ServerOptions> => {
+    const module: Record<string, unknown> = (await import(path)) as Record<
+        string,
+        unknown
+    >;
+
+    return module.default as ServerOptions;
+};
+
 const devPlugin = (opts: ResolvedOptions): RsbuildPlugin => {
     const dev: ResolvedDevOptions = opts.dev;
     const https: ResolvedHttpsOptions = opts.dev.https ?? {};
@@ -220,7 +230,9 @@ const devPlugin = (opts: ResolvedOptions): RsbuildPlugin => {
                 (config, { mergeConfig }): Rspack.Configuration => {
                     const overrideConfig: Rspack.Configuration = {
                         resolve: {
-                            /** @see https://rspack.rs/config/resolve#extend-default-value */
+                            /**
+                             * @see https://rspack.rs/config/resolve#extend-default-value
+                             */
                             conditionNames: [
                                 opts.runtime,
                                 "...", // Default values
@@ -259,9 +271,10 @@ const devPlugin = (opts: ResolvedOptions): RsbuildPlugin => {
                 // Initial compile
 
                 if (isFirstCompile) {
-                    const serverOptions: ServerOptions = (
-                        await import(pathToFileURL(outputPath).href)
-                    ).default;
+                    const serverOptions: ServerOptions =
+                        await importServerOptions(
+                            pathToFileURL(outputPath).href,
+                        );
 
                     const { server, update } = createLiveServer({
                         // Prevent srvx from installing its own SIGTERM handler
@@ -300,9 +313,10 @@ const devPlugin = (opts: ResolvedOptions): RsbuildPlugin => {
 
                     await Fsp.copyFile(outputPath, importPath);
 
-                    const newServerOptions: ServerOptions = (
-                        await import(pathToFileURL(importPath).href)
-                    ).default;
+                    const newServerOptions: ServerOptions =
+                        await importServerOptions(
+                            pathToFileURL(importPath).href,
+                        );
 
                     // Remove the temp copy after import to avoid accumulating stale files
                     await Fsp.unlink(importPath);
@@ -325,19 +339,19 @@ const devPlugin = (opts: ResolvedOptions): RsbuildPlugin => {
                 port = server.port;
 
                 server.middlewares.use(
-                    async (
+                    (
                         req: HTTP.IncomingMessage,
                         res: HTTP.ServerResponse,
                         next: () => void,
-                    ): Promise<void> => {
+                    ): void => {
                         // Middleware may not be ready before the first compile completes
                         if (middleware === void 0) {
                             next();
 
-                            return void 0;
+                            return;
                         }
 
-                        return middleware(req, res);
+                        void middleware(req, res);
                     },
                 );
             });

@@ -8,7 +8,7 @@ const waitFor = async <T>(
     condition: (result: T) => boolean,
     options?: WaitForOptions,
 ): Promise<T> => {
-    const timeout: number = options?.timeout ?? 10000;
+    const timeout: number = options?.timeout ?? 10_000;
     const interval: number = options?.interval ?? 300;
 
     const start: number = Date.now();
@@ -28,7 +28,9 @@ const waitFor = async <T>(
             throw new Error(`waitFor timed out after ${timeout}ms`);
         }
 
-        await new Promise((resolve) => setTimeout(resolve, interval));
+        await new Promise<void>((resolve): void => {
+            setTimeout(resolve, interval);
+        });
     }
 };
 

@@ -1,16 +1,10 @@
 {
     "extends": "../../../tsconfig.base.json",
     "compilerOptions": {
-        "types": [
-            "vite/client"
-        ],
+        "types": ["vite/client"],
         "paths": {
-            "#/*": [
-                "./src/*"
-            ]
+            "#/*": ["./src/*"]
         }
     },
-    "include": [
-        "./src/**/*"
-    ]
+    "include": ["./src/**/*"]
 }

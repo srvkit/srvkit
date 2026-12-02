@@ -3,28 +3,34 @@
     "version": "0.3.0",
     "description": "A toolkit for building APIs",
     "keywords": [
-        "srvkit",
-        "rsbuild-plugin",
-        "rsbuild",
+        "javascript",
+        "js",
         "plugin",
+        "rsbuild",
+        "rsbuild-plugin",
+        "srvkit",
         "srvx",
         "ts",
-        "typescript",
-        "js",
-        "javascript"
+        "typescript"
     ],
     "homepage": "https://github.com/srvkit/srvkit",
     "bugs": "https://github.com/srvkit/srvkit/issues",
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/srvkit/srvkit.git",
-        "directory": "packages/rsbuild"
-    },
     "license": "MIT",
     "author": {
         "name": "Alpheus",
         "email": "contact@alphe.us"
     },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/srvkit/srvkit.git",
+        "directory": "packages/rsbuild"
+    },
+    "files": [
+        "dist"
+    ],
+    "main": "./dist/index.js",
+    "module": "./dist/index.mjs",
+    "types": "./dist/index.d.ts",
     "exports": {
         ".": {
             "types": "./dist/index.d.ts",
@@ -63,12 +69,6 @@
         },
         "./package.json": "./package.json"
     },
-    "main": "./dist/index.js",
-    "module": "./dist/index.mjs",
-    "types": "./dist/index.d.ts",
-    "files": [
-        "dist"
-    ],
     "dependencies": {
         "@srvkit/common": "workspace:~"
     },

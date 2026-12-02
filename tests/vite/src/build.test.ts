@@ -89,9 +89,7 @@ describe("vite build plugin", (): void => {
 
             await build({
                 root: tempDir,
-                plugins: [
-                    buildPlugin(opts),
-                ],
+                plugins: [buildPlugin(opts)],
                 logLevel: "silent",
                 build: {
                     ssr: false,
@@ -109,7 +107,7 @@ describe("vite build plugin", (): void => {
 
             expect(content.length).toBeGreaterThan(0);
             expect(content.startsWith("import ")).toBe(true);
-        }, 15000);
+        }, 15_000);
 
         it("copyPublicDir: false overrides user's copyPublicDir: true — public dir not in dist", async (): Promise<void> => {
             const distDir: string = Path.resolve(
@@ -128,10 +126,7 @@ describe("vite build plugin", (): void => {
 
             await build({
                 root: tempDir,
-                plugins: [
-                    buildPlugin(opts),
-                    ...copyPlugin(opts),
-                ],
+                plugins: [buildPlugin(opts), ...copyPlugin(opts)],
                 logLevel: "silent",
                 build: {
                     copyPublicDir: true,
@@ -141,7 +136,7 @@ describe("vite build plugin", (): void => {
             const publicDir: string = Path.resolve(distDir, "public");
 
             expect(Fs.existsSync(publicDir)).toBe(false);
-        }, 15000);
+        }, 15_000);
 
         it("ssr.external: true overrides user's ssr.noExternal: true — deps are externalized", async (): Promise<void> => {
             const opts: ResolvedOptions = resolveOptions({
@@ -155,9 +150,7 @@ describe("vite build plugin", (): void => {
 
             await build({
                 root: tempDir,
-                plugins: [
-                    buildPlugin(opts),
-                ],
+                plugins: [buildPlugin(opts)],
                 logLevel: "silent",
                 ssr: {
                     noExternal: true,
@@ -175,7 +168,7 @@ describe("vite build plugin", (): void => {
 
             expect(content.length).toBeGreaterThan(0);
             assertHasThirdPartyImport(content, "fake-dep");
-        }, 15000);
+        }, 15_000);
     });
 
     describe("target: server", (): void => {
@@ -201,9 +194,7 @@ describe("vite build plugin", (): void => {
 
             await build({
                 root: tempDir,
-                plugins: [
-                    buildPlugin(opts),
-                ],
+                plugins: [buildPlugin(opts)],
                 logLevel: "silent",
             });
 
@@ -217,7 +208,7 @@ describe("vite build plugin", (): void => {
             const content: string = Fs.readFileSync(outputFile, "utf-8");
 
             expect(content.length).toBeGreaterThan(0);
-        }, 15000);
+        }, 15_000);
 
         it("bundle: standalone — produces output with all deps inlined", async (): Promise<void> => {
             const opts: ResolvedOptions = resolveOptions({
@@ -231,9 +222,7 @@ describe("vite build plugin", (): void => {
 
             await build({
                 root: tempDir,
-                plugins: [
-                    buildPlugin(opts),
-                ],
+                plugins: [buildPlugin(opts)],
                 logLevel: "silent",
             });
 
@@ -249,7 +238,7 @@ describe("vite build plugin", (): void => {
             expect(content.length).toBeGreaterThan(0);
 
             assertNoThirdPartyRequires(content);
-        }, 15000);
+        }, 15_000);
     });
 
     describe("target: handler", (): void => {
@@ -275,9 +264,7 @@ describe("vite build plugin", (): void => {
 
             await build({
                 root: tempDir,
-                plugins: [
-                    buildPlugin(opts),
-                ],
+                plugins: [buildPlugin(opts)],
                 logLevel: "silent",
             });
 
@@ -293,7 +280,7 @@ describe("vite build plugin", (): void => {
             expect(content.length).toBeGreaterThan(0);
 
             expect(hasExportDefault(content)).toBe(true);
-        }, 15000);
+        }, 15_000);
 
         it("bundle: standalone — produces handler with export default and all deps inlined", async (): Promise<void> => {
             const opts: ResolvedOptions = resolveOptions({
@@ -307,9 +294,7 @@ describe("vite build plugin", (): void => {
 
             await build({
                 root: tempDir,
-                plugins: [
-                    buildPlugin(opts),
-                ],
+                plugins: [buildPlugin(opts)],
                 logLevel: "silent",
             });
 
@@ -327,6 +312,6 @@ describe("vite build plugin", (): void => {
             expect(hasExportDefault(content)).toBe(true);
 
             assertNoThirdPartyRequires(content);
-        }, 15000);
+        }, 15_000);
     });
 });

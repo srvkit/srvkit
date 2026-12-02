@@ -11,11 +11,7 @@ describe("toPosix", (): void => {
     });
 
     it("replaces platform separator with posix separator", (): void => {
-        const input: string = [
-            "foo",
-            "bar",
-            "baz",
-        ].join(Path.sep);
+        const input: string = ["foo", "bar", "baz"].join(Path.sep);
 
         const result: string = toPosix(input);
 

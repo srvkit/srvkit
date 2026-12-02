@@ -6,7 +6,12 @@ import { build } from "vite";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 
 import { BASE_DIR } from "#/constants/path";
-import { cleanupFixture, createFixture, getDistDir } from "#/helpers/fixture";
+import {
+    cleanupFixture,
+    createFixture,
+    getDistDir,
+    getTempDir,
+} from "#/helpers/fixture";
 
 const NAME: string = "define-env";
 
@@ -78,11 +83,10 @@ const CASES: readonly Case[] = [
 ];
 
 describe("vite define-env replacement", (): void => {
-    let tempDir: string;
     let previousNodeEnv: string | undefined;
 
     beforeAll((): void => {
-        tempDir = createFixture(BASE_DIR, NAME, {
+        createFixture(BASE_DIR, NAME, {
             entryContent: ENTRY_CONTENT,
         });
         previousNodeEnv = process.env.NODE_ENV;
@@ -102,6 +106,8 @@ describe("vite define-env replacement", (): void => {
 
     for (const testCase of CASES) {
         it(`replaces all three accessors when NODE_ENV is ${testCase.name}`, async (): Promise<void> => {
+            const tempDir: string = getTempDir(BASE_DIR, NAME);
+
             if (testCase.nodeEnv === void 0) {
                 delete process.env.NODE_ENV;
             } else {
@@ -131,6 +137,6 @@ describe("vite define-env replacement", (): void => {
             expect(content.length).toBeGreaterThan(0);
             expect(content.includes(testCase.expectedLiteral)).toBe(true);
             assertNoAccessorRemains(content);
-        }, 30000);
+        }, 30_000);
     }
 });

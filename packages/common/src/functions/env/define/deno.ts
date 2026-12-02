@@ -1,12 +1,16 @@
 import type { DefinedEnv, DefineEnvOptions } from "#/functions/env/define/node";
 
-interface DenoEnv {
+export {
+    type DefinedEnv,
+    type DefineEnvOptions,
+} from "#/functions/env/define/node";
+type DenoEnv = {
     get: (name: string) => string | undefined;
-}
+};
 
-interface Deno {
+type Deno = {
     env: DenoEnv;
-}
+};
 
 declare global {
     var Deno: Deno;
@@ -26,5 +30,4 @@ const defineEnv = (options: DefineEnvOptions): DefinedEnv => {
     };
 };
 
-export type { DefinedEnv, DefineEnvOptions };
 export { defineEnv };

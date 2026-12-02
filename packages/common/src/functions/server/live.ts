@@ -57,20 +57,20 @@ const createLiveServer = (options: CreateLiveServerOptions): LiveServer => {
 
             const run = async (): Promise<Response> => {
                 if (idx >= middlewareList.length) {
-                    return next();
+                    return await next();
                 }
 
                 const middleware: ServerMiddleware | undefined =
                     middlewareList[idx++];
 
                 if (middleware === void 0) {
-                    return next();
+                    return await next();
                 }
 
                 try {
                     return await middleware(req, run);
                 } catch {
-                    return next();
+                    return await next();
                 }
             };
 

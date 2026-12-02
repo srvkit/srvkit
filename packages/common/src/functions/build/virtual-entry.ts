@@ -42,7 +42,7 @@ const createVirtualEntryCode = (options: VirtualEntryOptions): string => {
     if (build.target === "handler") {
         // In dev mode on workerd, use the live server with HMR support.
         // Triggered by the Cloudflare Vite plugin but applies to any workerd dev target.
-        if (options.isCloudflare && options.dev) {
+        if (options.isCloudflare === true && options.dev === true) {
             code += `import { createLiveServer } from "${options.packageName}/dev-runtime";`;
             code += `const { server, update } = createLiveServer({ ...options, gracefulShutdown: false, manual: true });`;
             code += `export default server;`;

@@ -47,7 +47,7 @@ const createMiddleware = ({ vite, server }: CreateMiddlewareOptions) => {
     ): Promise<void> => {
         const isHttps: boolean =
             vite.config.server.https?.cert !== void 0 &&
-            vite.config.server.https?.key !== void 0;
+            vite.config.server.https.key !== void 0;
 
         const protocol: string = `http${isHttps ? "s" : ""}`;
 
@@ -146,28 +146,21 @@ const devPlugin = (opts: ResolvedOptions): Plugin[] => {
 
             const devConfig: UserConfig = {
                 resolve: {
-                    conditions: [
-                        opts.runtime,
-                    ],
+                    conditions: [opts.runtime],
                 },
                 ssr: {
                     target: getSsrTarget(opts.runtime),
                     resolve: {
-                        conditions: [
-                            opts.runtime,
-                        ],
+                        conditions: [opts.runtime],
                     },
                 },
                 build: {
                     ssr: true,
-                    rolldownOptions: {
-                        // Avoid client build pollution on Cloudflare environment
-                        ...(isCloudflare
-                            ? {}
-                            : {
-                                  input: VIRTUAL_ENTRY,
-                              }),
-                    },
+                    rolldownOptions: isCloudflare
+                        ? {}
+                        : {
+                              input: VIRTUAL_ENTRY,
+                          },
                 },
                 server: {
                     host: resolvedHost,
@@ -190,9 +183,11 @@ const devPlugin = (opts: ResolvedOptions): Plugin[] => {
             // Cloudflare plugin handles HTTP routing and module loading itself
             if (isCloudflare) return void 0;
 
-            const serverOptions: ServerOptions = (
-                await vite.ssrLoadModule(opts.entry)
-            ).default;
+            const serverModule: Record<string, unknown> =
+                await vite.ssrLoadModule(opts.entry);
+
+            const serverOptions: ServerOptions =
+                serverModule.default as ServerOptions;
 
             const { server, update } = createLiveServer({
                 // Prevent srvx from installing its own SIGTERM handler
@@ -214,7 +209,14 @@ const devPlugin = (opts: ResolvedOptions): Plugin[] => {
                 server,
             });
 
-            vite.middlewares.use(middleware);
+            vite.middlewares.use(
+                (
+                    req: Connect.IncomingMessage,
+                    res: HTTP.ServerResponse,
+                ): void => {
+                    void middleware(req, res);
+                },
+            );
 
             // Live update
 
@@ -231,16 +233,18 @@ const devPlugin = (opts: ResolvedOptions): Plugin[] => {
 
                     ssrEnv.moduleGraph.invalidateModule(mod);
 
-                    const newServerOptions: ServerOptions = (
-                        await vite.ssrLoadModule(opts.entry)
-                    ).default;
+                    const newServerModule: Record<string, unknown> =
+                        await vite.ssrLoadModule(opts.entry);
+
+                    const newServerOptions: ServerOptions =
+                        newServerModule.default as ServerOptions;
 
                     update(newServerOptions);
                 } catch {
                     if (attempt < 3) {
                         setTimeout(
                             (): void => {
-                                reload(attempt + 1);
+                                void reload(attempt + 1);
                             },
                             (attempt + 1) * 100,
                         );
@@ -253,16 +257,13 @@ const devPlugin = (opts: ResolvedOptions): Plugin[] => {
                 clearTimeout(reloadTimer);
 
                 reloadTimer = setTimeout((): void => {
-                    reload(0);
+                    void reload(0);
                 }, 100);
             });
         },
     };
 
-    return [
-        prePlugin,
-        basePlugin,
-    ];
+    return [prePlugin, basePlugin];
 };
 
 export { devPlugin };

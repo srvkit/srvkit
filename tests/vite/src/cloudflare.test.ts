@@ -1,5 +1,5 @@
 import type { ResolvedOptions } from "@srvkit/common/@types/options/resolved";
-import type { Plugin, UserConfig } from "vite";
+import type { Plugin, UserConfig, ViteDevServer } from "vite";
 
 import { resolveOptions } from "@srvkit/common/functions/options/resolve";
 import { buildPlugin } from "@srvkit/vite/plugins/build";
@@ -15,9 +15,7 @@ const CLOUDFLARE_PLUGIN_FAKE: Plugin = {
 };
 
 const configWithCloudflare = (): UserConfig => ({
-    plugins: [
-        CLOUDFLARE_PLUGIN_FAKE,
-    ],
+    plugins: [CLOUDFLARE_PLUGIN_FAKE],
 });
 
 const configWithoutCloudflare = (): UserConfig => ({
@@ -58,13 +56,13 @@ describe("cloudflare cooperation", (): void => {
     });
 
     describe("devPlugin", (): void => {
-        let server: import("vite").ViteDevServer;
+        let server: ViteDevServer | undefined;
 
         afterEach(async (): Promise<void> => {
-            if (server !== undefined) {
+            if (server !== void 0) {
                 await server.close();
 
-                server = void 0 as unknown as import("vite").ViteDevServer;
+                server = void 0;
             }
         });
 
@@ -163,6 +161,7 @@ describe("cloudflare cooperation", (): void => {
             const plugins = devPlugin({
                 ...opts,
                 dev: {
+                    ...opts.dev,
                     port: 3094,
                 },
             });
@@ -174,22 +173,23 @@ describe("cloudflare cooperation", (): void => {
                 },
             ];
 
-            const config = basePlugin.config(configWithCloudflare());
+            const resolvedConfig: UserConfig = basePlugin.config(
+                configWithCloudflare(),
+            );
 
-            expect(config.build?.rolldownOptions?.input).toBeUndefined();
+            expect(
+                resolvedConfig.build?.rolldownOptions?.input,
+            ).toBeUndefined();
 
             server = await createServer({
                 root: tempDir,
-                plugins: [
-                    ...plugins,
-                    CLOUDFLARE_PLUGIN_FAKE,
-                ],
+                plugins: [...plugins, CLOUDFLARE_PLUGIN_FAKE],
                 logLevel: "silent",
             });
 
             await server.listen();
 
-            const middlewareStack: unknown = (
+            const middlewareStack: unknown[] = (
                 server as unknown as {
                     middlewares: {
                         stack: unknown[];
@@ -211,7 +211,7 @@ describe("cloudflare cooperation", (): void => {
             );
 
             expect(srvkitMiddlewarePresent).toBe(false);
-        }, 15000);
+        }, 15_000);
     });
 
     describe("buildPlugin", (): void => {

@@ -23,8 +23,8 @@ const writeHttpResponse = async ({
     const reader: ReadableStreamDefaultReader<Uint8Array> =
         response.body.getReader();
 
-    const drain = (): Promise<void> => {
-        return new Promise<void>((resolve): void => {
+    const drain = async (): Promise<void> => {
+        return await new Promise<void>((resolve): void => {
             httpResponse.once("drain", resolve);
         });
     };

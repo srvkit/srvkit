@@ -11,7 +11,7 @@ describe("resolveString", (): void => {
     });
 
     it("returns undefined for undefined value", (): void => {
-        const result: string | undefined = resolveString(undefined);
+        const result: string | undefined = resolveString(void 0);
 
         expect(result).toBeUndefined();
     });

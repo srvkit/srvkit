@@ -17,9 +17,8 @@ describe("getPackageJson", (): void => {
     });
 
     it("throws when package.json does not exist", (): void => {
-        expect(
-            (): PackageJson =>
-                getPackageJson(Path.resolve(__dirname, "__nonexistent__")),
+        expect((): PackageJson =>
+            getPackageJson(Path.resolve(__dirname, "__nonexistent__")),
         ).toThrow("Failed to find package.json");
     });
 });

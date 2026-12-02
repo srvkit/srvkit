@@ -14,29 +14,33 @@ const createMockResponse = (
 
     const mock: unknown = {
         statusCode: 200,
-        setHeader: vi.fn((key: string, value: string): void => {
-            headers[key] = value;
-        }),
-        write: vi.fn((chunk: Uint8Array): boolean => {
-            chunks.push(chunk);
-            writeCallCount++;
-            if (writeReturnsFalse && writeCallCount === 1) return false;
-            return true;
-        }),
-        end: vi.fn((): void => {
-            ended = true;
-        }),
-        once: vi.fn(
-            (event: string, listener: () => void): HTTP.ServerResponse => {
-                if (event === "drain") {
-                    drainListeners.push(listener);
-                    queueMicrotask((): void => {
-                        listener();
-                    });
-                }
-                return mock as HTTP.ServerResponse;
+        setHeader: vi.fn<(key: string, value: string) => void>(
+            (key: string, value: string): void => {
+                headers[key] = value;
             },
         ),
+        write: vi.fn<(chunk: Uint8Array) => boolean>(
+            (chunk: Uint8Array): boolean => {
+                chunks.push(chunk);
+                writeCallCount++;
+                if (writeReturnsFalse && writeCallCount === 1) return false;
+                return true;
+            },
+        ),
+        end: vi.fn<() => void>((): void => {
+            ended = true;
+        }),
+        once: vi.fn<
+            (event: string, listener: () => void) => HTTP.ServerResponse
+        >((event: string, listener: () => void): HTTP.ServerResponse => {
+            if (event === "drain") {
+                drainListeners.push(listener);
+                queueMicrotask((): void => {
+                    listener();
+                });
+            }
+            return mock as HTTP.ServerResponse;
+        }),
         getHeaders: (): Record<string, string> => headers,
         getChunks: (): Uint8Array[] => chunks,
         isEnded: (): boolean => ended,

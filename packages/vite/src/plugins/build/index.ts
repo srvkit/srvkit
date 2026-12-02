@@ -65,12 +65,8 @@ const buildPlugin = (opts: ResolvedOptions): Plugin[] => {
                     target: getSsrTarget(opts.runtime),
                     // Ensuring runtime-specific exports are selected first
                     resolve: {
-                        conditions: [
-                            opts.runtime,
-                        ],
-                        externalConditions: [
-                            opts.runtime,
-                        ],
+                        conditions: [opts.runtime],
+                        externalConditions: [opts.runtime],
                     },
                 },
                 build: {
@@ -92,10 +88,7 @@ const buildPlugin = (opts: ResolvedOptions): Plugin[] => {
                                 codeSplitting: false,
                             }),
                         },
-                        external: [
-                            ...builtinModules,
-                            /^cloudflare:/,
-                        ],
+                        external: [...builtinModules, /^cloudflare:/],
                         experimental: {
                             attachDebugInfo: "none",
                         },
@@ -133,10 +126,7 @@ const buildPlugin = (opts: ResolvedOptions): Plugin[] => {
         },
     };
 
-    return [
-        prePlugin,
-        basePlugin,
-    ];
+    return [prePlugin, basePlugin];
 };
 
 export { buildPlugin };

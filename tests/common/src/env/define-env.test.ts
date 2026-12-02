@@ -20,13 +20,13 @@ type GlobalStub = {
 
 const FALLBACK: string = "production";
 
-const KEYS: readonly string[] = [
+const KEYS: readonly (keyof DefinedEnv)[] = [
     "process.env.NODE_ENV",
     'Deno.env.get("NODE_ENV")',
     "Deno.env.get('NODE_ENV')",
     "Deno.env.get(`NODE_ENV`)",
     "Bun.env.NODE_ENV",
-] as const;
+];
 
 const runDefineEnv = (
     defineEnv: DefineEnvFn,
@@ -118,11 +118,7 @@ const assertEnvRecord = (
     const expectedValue: string = expectedNodeEnv ?? FALLBACK;
     const expected: string = JSON.stringify(expectedValue);
 
-    expect(Object.keys(result).sort()).toEqual(
-        [
-            ...KEYS,
-        ].sort(),
-    );
+    expect(Object.keys(result).toSorted()).toEqual([...KEYS].toSorted());
 
     for (const key of KEYS) {
         expect(result[key]).toBe(expected);

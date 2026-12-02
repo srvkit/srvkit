@@ -22,7 +22,7 @@ const getPackageJson = (cwd: string): PackageJson => {
 
     const rawPackageJson: string = Fs.readFileSync(path, "utf-8");
 
-    return JSON.parse(rawPackageJson);
+    return JSON.parse(rawPackageJson) as PackageJson;
 };
 
 export type { CompletePackageJson, PackageJson };

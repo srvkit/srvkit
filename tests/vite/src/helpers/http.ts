@@ -14,12 +14,14 @@ type FetchLocalResult = {
     body: string;
 };
 
-const fetchLocal = (options: FetchLocalOptions): Promise<FetchLocalResult> => {
+const fetchLocal = async (
+    options: FetchLocalOptions,
+): Promise<FetchLocalResult> => {
     const host: string = options.host ?? "localhost";
     const path: string = options.path ?? "/";
     const method: string = options.method ?? "GET";
 
-    return new Promise((resolve, reject) => {
+    return await new Promise((resolve, reject) => {
         const request: Http.ClientRequest = Http.request(
             {
                 host,

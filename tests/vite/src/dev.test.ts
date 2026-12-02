@@ -31,13 +31,13 @@ const PORT_HMR_ERROR_RECOVERY: number = 3097;
 const PORT_HMR_DEBOUNCE: number = 3098;
 
 describe("vite dev plugin", (): void => {
-    let server: ViteDevServer;
+    let server: ViteDevServer | undefined;
 
     afterEach(async (): Promise<void> => {
         if (server !== void 0) {
             await server.close();
 
-            server = void 0 as unknown as ViteDevServer;
+            server = void 0;
         }
     });
 
@@ -62,9 +62,7 @@ describe("vite dev plugin", (): void => {
 
         server = await createServer({
             root: tempDir,
-            plugins: [
-                devPlugin(opts),
-            ],
+            plugins: [devPlugin(opts)],
             logLevel: "silent",
         });
 
@@ -77,7 +75,7 @@ describe("vite dev plugin", (): void => {
         expect(result.status).toBe(200);
 
         expect(result.body).toContain("Hello from dev!");
-    }, 15000);
+    }, 15_000);
 
     it("starts dev server on custom port", async (): Promise<void> => {
         const tempDir: string = createFixture(BASE_DIR, "dev-port", {
@@ -100,9 +98,7 @@ describe("vite dev plugin", (): void => {
 
         server = await createServer({
             root: tempDir,
-            plugins: [
-                devPlugin(opts),
-            ],
+            plugins: [devPlugin(opts)],
             logLevel: "silent",
         });
 
@@ -115,7 +111,7 @@ describe("vite dev plugin", (): void => {
         expect(result.status).toBe(200);
 
         expect(result.body).toContain("Custom port!");
-    }, 15000);
+    }, 15_000);
 
     it("reloads handler on file change", async (): Promise<void> => {
         const tempDir: string = createFixture(BASE_DIR, "dev-hmr", {
@@ -138,9 +134,7 @@ describe("vite dev plugin", (): void => {
 
         server = await createServer({
             root: tempDir,
-            plugins: [
-                devPlugin(opts),
-            ],
+            plugins: [devPlugin(opts)],
             server: {
                 watch: {
                     usePolling: true,
@@ -177,20 +171,20 @@ describe("vite dev plugin", (): void => {
         server.watcher.emit("change", entryPath);
 
         const result2 = await waitFor(
-            (): Promise<FetchLocalResult> =>
-                fetchLocal({
+            async (): Promise<FetchLocalResult> =>
+                await fetchLocal({
                     port: PORT_HMR,
                 }),
             (res): boolean => res.body.includes("Updated response!"),
             {
-                timeout: 10000,
+                timeout: 10_000,
                 interval: 50,
             },
         );
 
         expect(result2.status).toBe(200);
         expect(result2.body).toContain("Updated response!");
-    }, 15000);
+    }, 15_000);
 
     it("reloads middleware on file change", async (): Promise<void> => {
         const tempDir: string = createFixture(BASE_DIR, "dev-hmr-middleware", {
@@ -222,9 +216,7 @@ describe("vite dev plugin", (): void => {
 
         server = await createServer({
             root: tempDir,
-            plugins: [
-                devPlugin(opts),
-            ],
+            plugins: [devPlugin(opts)],
             server: {
                 watch: {
                     usePolling: true,
@@ -270,20 +262,20 @@ describe("vite dev plugin", (): void => {
         server.watcher.emit("change", entryPath);
 
         const result2 = await waitFor(
-            (): Promise<FetchLocalResult> =>
-                fetchLocal({
+            async (): Promise<FetchLocalResult> =>
+                await fetchLocal({
                     port: PORT_HMR_MIDDLEWARE,
                 }),
             (res): boolean => res.headers.get("x-mw-version") === "v2",
             {
-                timeout: 10000,
+                timeout: 10_000,
                 interval: 50,
             },
         );
 
         expect(result2.status).toBe(200);
         expect(result2.headers.get("x-mw-version")).toBe("v2");
-    }, 15000);
+    }, 15_000);
 
     it("reloads error handler on file change", async (): Promise<void> => {
         const tempDir: string = createFixture(BASE_DIR, "dev-hmr-error", {
@@ -309,9 +301,7 @@ describe("vite dev plugin", (): void => {
 
         server = await createServer({
             root: tempDir,
-            plugins: [
-                devPlugin(opts),
-            ],
+            plugins: [devPlugin(opts)],
             server: {
                 watch: {
                     usePolling: true,
@@ -351,20 +341,20 @@ describe("vite dev plugin", (): void => {
         server.watcher.emit("change", entryPath);
 
         const result2 = await waitFor(
-            (): Promise<FetchLocalResult> =>
-                fetchLocal({
+            async (): Promise<FetchLocalResult> =>
+                await fetchLocal({
                     port: PORT_HMR_ERROR,
                 }),
             (res): boolean => res.body.includes("err-v2"),
             {
-                timeout: 10000,
+                timeout: 10_000,
                 interval: 50,
             },
         );
 
         expect(result2.status).toBe(500);
         expect(result2.body).toContain("err-v2");
-    }, 15000);
+    }, 15_000);
 
     it("keeps old handler when reload source throws", async (): Promise<void> => {
         const tempDir: string = createFixture(
@@ -391,9 +381,7 @@ describe("vite dev plugin", (): void => {
 
         server = await createServer({
             root: tempDir,
-            plugins: [
-                devPlugin(opts),
-            ],
+            plugins: [devPlugin(opts)],
             server: {
                 watch: {
                     usePolling: true,
@@ -430,7 +418,9 @@ describe("vite dev plugin", (): void => {
 
         server.watcher.emit("change", entryPath);
 
-        await new Promise((resolve) => setTimeout(resolve, 1500));
+        await new Promise<void>((resolve): void => {
+            setTimeout(resolve, 1500);
+        });
 
         const result2 = await fetchLocal({
             port: PORT_HMR_ERROR_RECOVERY,
@@ -438,7 +428,7 @@ describe("vite dev plugin", (): void => {
 
         expect(result2.status).toBe(200);
         expect(result2.body).toContain("stable handler");
-    }, 15000);
+    }, 15_000);
 
     it("debounces rapid file changes", async (): Promise<void> => {
         const tempDir: string = createFixture(BASE_DIR, "dev-hmr-debounce", {
@@ -461,9 +451,7 @@ describe("vite dev plugin", (): void => {
 
         server = await createServer({
             root: tempDir,
-            plugins: [
-                devPlugin(opts),
-            ],
+            plugins: [devPlugin(opts)],
             server: {
                 watch: {
                     usePolling: true,
@@ -488,11 +476,7 @@ describe("vite dev plugin", (): void => {
 
         // Emit three rapid changes within the 100ms debounce window.
         // Only the final content should be served after reload settles.
-        for (const i of [
-            1,
-            2,
-            3,
-        ]) {
+        for (const i of [1, 2, 3]) {
             Fs.writeFileSync(
                 entryPath,
                 [
@@ -507,20 +491,20 @@ describe("vite dev plugin", (): void => {
         }
 
         const result2 = await waitFor(
-            (): Promise<FetchLocalResult> =>
-                fetchLocal({
+            async (): Promise<FetchLocalResult> =>
+                await fetchLocal({
                     port: PORT_HMR_DEBOUNCE,
                 }),
             (res): boolean => res.body.includes("rapid v3"),
             {
-                timeout: 10000,
+                timeout: 10_000,
                 interval: 50,
             },
         );
 
         expect(result2.status).toBe(200);
         expect(result2.body).toContain("rapid v3");
-    }, 15000);
+    }, 15_000);
 
     afterAll((): void => {
         cleanupFixture(BASE_DIR, "dev-basic");

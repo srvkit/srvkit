@@ -27,13 +27,13 @@ const WRANGLER_CONFIG: string = JSON.stringify({
 });
 
 describe("vite dev plugin with cloudflare", (): void => {
-    let server: ViteDevServer;
+    let server: ViteDevServer | undefined;
 
     afterEach(async (): Promise<void> => {
         if (server !== void 0) {
             await server.close();
 
-            server = void 0 as unknown as ViteDevServer;
+            server = void 0;
         }
     });
 
@@ -63,10 +63,7 @@ describe("vite dev plugin with cloudflare", (): void => {
 
         server = await createServer({
             root: tempDir,
-            plugins: [
-                cloudflare(),
-                ...srvkit(opts),
-            ],
+            plugins: [cloudflare(), ...srvkit(opts)],
             server: {
                 watch: {
                     usePolling: true,
@@ -78,14 +75,14 @@ describe("vite dev plugin with cloudflare", (): void => {
         await server.listen();
 
         const result1: FetchLocalResult = await waitFor(
-            (): Promise<FetchLocalResult> =>
-                fetchLocal({
+            async (): Promise<FetchLocalResult> =>
+                await fetchLocal({
                     port: PORT,
                 }),
             (res: FetchLocalResult): boolean =>
                 res.status === 200 && res.body.includes("Hello from cf dev!"),
             {
-                timeout: 30000,
+                timeout: 30_000,
                 interval: 200,
             },
         );
@@ -112,21 +109,21 @@ describe("vite dev plugin with cloudflare", (): void => {
         server.watcher.emit("change", entryPath);
 
         const result2: FetchLocalResult = await waitFor(
-            (): Promise<FetchLocalResult> =>
-                fetchLocal({
+            async (): Promise<FetchLocalResult> =>
+                await fetchLocal({
                     port: PORT,
                 }),
             (res: FetchLocalResult): boolean =>
                 res.body.includes("Updated cf response!"),
             {
-                timeout: 30000,
+                timeout: 30_000,
                 interval: 200,
             },
         );
 
         expect(result2.status).toBe(200);
         expect(result2.body).toContain("Updated cf response!");
-    }, 60000);
+    }, 60_000);
 
     it("reloads middleware on file change via update()", async (): Promise<void> => {
         const tempDir: string = createFixture(
@@ -167,10 +164,7 @@ describe("vite dev plugin with cloudflare", (): void => {
 
         server = await createServer({
             root: tempDir,
-            plugins: [
-                cloudflare(),
-                ...srvkit(opts),
-            ],
+            plugins: [cloudflare(), ...srvkit(opts)],
             server: {
                 watch: {
                     usePolling: true,
@@ -182,14 +176,14 @@ describe("vite dev plugin with cloudflare", (): void => {
         await server.listen();
 
         const result1: FetchLocalResult = await waitFor(
-            (): Promise<FetchLocalResult> =>
-                fetchLocal({
+            async (): Promise<FetchLocalResult> =>
+                await fetchLocal({
                     port: PORT,
                 }),
             (res: FetchLocalResult): boolean =>
                 res.headers.get("x-mw-version") === "v1",
             {
-                timeout: 30000,
+                timeout: 30_000,
                 interval: 200,
             },
         );
@@ -225,21 +219,21 @@ describe("vite dev plugin with cloudflare", (): void => {
         server.watcher.emit("change", entryPath);
 
         const result2: FetchLocalResult = await waitFor(
-            (): Promise<FetchLocalResult> =>
-                fetchLocal({
+            async (): Promise<FetchLocalResult> =>
+                await fetchLocal({
                     port: PORT,
                 }),
             (res: FetchLocalResult): boolean =>
                 res.headers.get("x-mw-version") === "v2",
             {
-                timeout: 30000,
+                timeout: 30_000,
                 interval: 200,
             },
         );
 
         expect(result2.status).toBe(200);
         expect(result2.headers.get("x-mw-version")).toBe("v2");
-    }, 60000);
+    }, 60_000);
 
     afterAll((): void => {
         cleanupFixture(BASE_DIR, "dev-cf-hmr");

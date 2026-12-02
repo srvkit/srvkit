@@ -12,9 +12,7 @@ const flattenPlugins = (plugins: PluginOption): Plugin[] => {
     }
 
     if (isPlugin(plugins)) {
-        return [
-            plugins,
-        ];
+        return [plugins];
     }
 
     if (!Array.isArray(plugins)) return [];

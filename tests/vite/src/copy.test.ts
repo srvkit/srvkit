@@ -44,10 +44,7 @@ describe("vite copy plugin", (): void => {
 
         await build({
             root: tempDir,
-            plugins: [
-                buildPlugin(opts),
-                ...copyPlugin(opts),
-            ],
+            plugins: [buildPlugin(opts), ...copyPlugin(opts)],
             logLevel: "silent",
         });
 
@@ -64,7 +61,7 @@ describe("vite copy plugin", (): void => {
         const content: string = Fs.readFileSync(publicFile, "utf-8");
 
         expect(content).toBe("Hello from public!");
-    }, 15000);
+    }, 15_000);
 
     it("does not copy when public.copy is false", async (): Promise<void> => {
         const opts: ResolvedOptions = resolveOptions({
@@ -80,10 +77,7 @@ describe("vite copy plugin", (): void => {
 
         await build({
             root: tempDir,
-            plugins: [
-                buildPlugin(opts),
-                ...copyPlugin(opts),
-            ],
+            plugins: [buildPlugin(opts), ...copyPlugin(opts)],
             logLevel: "silent",
         });
 
@@ -93,7 +87,7 @@ describe("vite copy plugin", (): void => {
         );
 
         expect(Fs.existsSync(publicDir)).toBe(false);
-    }, 15000);
+    }, 15_000);
 
     it("copies public directory when target is handler and public.copy is true", async (): Promise<void> => {
         const distDir: string = Path.resolve(getDistDir(BASE_DIR, "copy"));
@@ -112,10 +106,7 @@ describe("vite copy plugin", (): void => {
 
         await build({
             root: tempDir,
-            plugins: [
-                buildPlugin(opts),
-                ...copyPlugin(opts),
-            ],
+            plugins: [buildPlugin(opts), ...copyPlugin(opts)],
             logLevel: "silent",
         });
 
@@ -124,7 +115,7 @@ describe("vite copy plugin", (): void => {
         const publicDir: string = Path.resolve(distDir, "public");
 
         expect(Fs.existsSync(publicDir)).toBe(true);
-    }, 15000);
+    }, 15_000);
 
     it("copies public directory to public.from name when public.to is omitted", async (): Promise<void> => {
         const assetsDir: string = Path.resolve(tempDir, "assets");
@@ -156,10 +147,7 @@ describe("vite copy plugin", (): void => {
 
         await build({
             root: tempDir,
-            plugins: [
-                buildPlugin(opts),
-                ...copyPlugin(opts),
-            ],
+            plugins: [buildPlugin(opts), ...copyPlugin(opts)],
             logLevel: "silent",
         });
 
@@ -175,7 +163,7 @@ describe("vite copy plugin", (): void => {
             recursive: true,
             force: true,
         });
-    }, 15000);
+    }, 15_000);
 
     it("copies public directory to public.to when specified", async (): Promise<void> => {
         const distDir: string = Path.resolve(getDistDir(BASE_DIR, "copy"));
@@ -195,10 +183,7 @@ describe("vite copy plugin", (): void => {
 
         await build({
             root: tempDir,
-            plugins: [
-                buildPlugin(opts),
-                ...copyPlugin(opts),
-            ],
+            plugins: [buildPlugin(opts), ...copyPlugin(opts)],
             logLevel: "silent",
         });
 
@@ -213,5 +198,5 @@ describe("vite copy plugin", (): void => {
         const publicDir: string = Path.resolve(distDir, "public");
 
         expect(Fs.existsSync(publicDir)).toBe(false);
-    }, 15000);
+    }, 15_000);
 });

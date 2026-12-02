@@ -88,11 +88,10 @@ describe("resolveOptions", (): void => {
     });
 
     it("throws when no entry file is found", (): void => {
-        expect(
-            (): ResolvedOptions =>
-                resolveOptions({
-                    cwd: Path.resolve(__dirname),
-                }),
+        expect((): ResolvedOptions =>
+            resolveOptions({
+                cwd: Path.resolve(__dirname),
+            }),
         ).toThrow("No entry file found");
     });
 });

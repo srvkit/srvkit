@@ -1,8 +1,8 @@
 set shell := ["bash", "-cu"]
 set windows-shell := ["pwsh", "-Command"]
 
-tsc := "pnpm exec tsc"
-biome := "pnpm exec biome"
+oxfmt := "pnpm exec oxfmt"
+oxlint := "pnpm exec oxlint"
 tsdown := "pnpm exec tsdown"
 vitest := "pnpm exec vitest"
 
@@ -33,7 +33,7 @@ i:
 
 # Format code
 fmt:
-    {{biome}} check --write .
+    {{oxfmt}}
 
 # Lint code with ls-lint
 ls-lint:
@@ -48,18 +48,9 @@ lslint: ls-lint
 typos:
     typos
 
-# Lint code with TypeScript Compiler
-tsc:
-    cd ./{{common}} && {{tsc}} --noEmit
-    cd ./{{vite}} && {{tsc}} --noEmit
-    cd ./{{rsbuild}} && {{tsc}} --noEmit
-
 # Lint code
-lint: lslint typos tsc
-
-# Lint code with Biome
-lint-biome:
-    {{biome}} lint .
+lint:
+    {{oxlint}} --fix --fix-suggestions --fix-dangerously
 
 # Build package
 build:
@@ -74,7 +65,7 @@ test:
     cd ./{{test_rsbuild}} && {{vitest}} run
 
 # Check code
-check: build fmt lint test
+check: build fmt ls-lint typos lint test
 
 # Run benchmark
 bench:

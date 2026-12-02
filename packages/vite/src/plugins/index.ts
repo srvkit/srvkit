@@ -19,10 +19,7 @@ const plugin = (options?: Options): Plugin[] => {
                 fallback: "production",
             }),
             {
-                delimiters: [
-                    "\\b",
-                    "(?![A-Za-z0-9_$])",
-                ],
+                delimiters: ["\\b", "(?![A-Za-z0-9_$])"],
                 preventAssignment: true,
                 sourcemap: true,
             },
