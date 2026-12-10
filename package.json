@@ -6,7 +6,7 @@
         "@apst/tsconfig": "^1.0.0",
         "@apst/tsdown": "~0.6.0",
         "@types/node": "^26.6.11",
-        "oxfmt": "~0.81.0",
+        "oxfmt": "~0.82.0",
         "oxlint": "^1.96.0",
         "oxlint-tsgolint": "^7.0.2009",
         "tsdown": "~0.23.8",
