@@ -28,7 +28,7 @@ catalogs:
     example:
         "@types/express": ^5.0.6
         express: ^5.3.0
-        hono: ^5.0.0
+        hono: ^5.0.2
 
 minimumReleaseAge: 1440
 
