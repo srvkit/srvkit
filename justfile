@@ -108,7 +108,7 @@ publish:
 # Clean builds (Linux)
 clean-linux:
     rm -rf ./examples/rsbuild/*/dist
-    rm -rf ./examples/vite/cloudflare/.wrangler
+    rm -rf ./examples/vite/cloudflare/.cloudflare
     rm -rf ./examples/vite/*/dist
 
     rm -rf ./{{bench}}/dist
@@ -126,7 +126,7 @@ clean-macos: clean-linux
 # Clean builds (Windows)
 clean-windows:
     if (Test-Path "./examples/rsbuild/*/dist") { Remove-Item -Recurse -Force "./examples/rsbuild/*/dist" }
-    if (Test-Path "./examples/vite/cloudflare/.wrangler") { Remove-Item -Recurse -Force "./examples/vite/cloudflare/.wrangler" }
+    if (Test-Path "./examples/vite/cloudflare/.cloudflare") { Remove-Item -Recurse -Force "./examples/vite/cloudflare/.cloudflare" }
     if (Test-Path "./examples/vite/*/dist") { Remove-Item -Recurse -Force "./examples/vite/*/dist" }
 
     if (Test-Path "./{{bench}}/dist") { Remove-Item -Recurse -Force "./{{bench}}/dist" }
