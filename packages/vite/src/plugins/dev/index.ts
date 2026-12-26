@@ -181,7 +181,7 @@ const devPlugin = (opts: ResolvedOptions): Plugin[] => {
         },
         configureServer: async (vite: ViteDevServer): Promise<void> => {
             // Cloudflare plugin handles HTTP routing and module loading itself
-            if (isCloudflare) return;
+            if (isCloudflare) return void 0;
 
             const serverModule: Record<string, unknown> =
                 await vite.ssrLoadModule(opts.entry);
@@ -260,6 +260,8 @@ const devPlugin = (opts: ResolvedOptions): Plugin[] => {
                     void reload(0);
                 }, 100);
             });
+
+            return void 0;
         },
     };
 

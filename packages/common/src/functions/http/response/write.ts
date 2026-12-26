@@ -17,7 +17,7 @@ const writeHttpResponse = async ({
 
     if (!response.body) {
         httpResponse.end();
-        return;
+        return void 0;
     }
 
     const reader: ReadableStreamDefaultReader<Uint8Array> =
@@ -49,6 +49,8 @@ const writeHttpResponse = async ({
     };
 
     await stream();
+
+    return void 0;
 };
 
 export type { WriteHttpResponseOptions };
