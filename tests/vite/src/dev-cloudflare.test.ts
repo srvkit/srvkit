@@ -20,11 +20,15 @@ import { waitFor } from "#/helpers/wait";
 
 const PORT: number = 3099;
 
-const WRANGLER_CONFIG: string = JSON.stringify({
-    name: "dev-cf-hmr",
-    compatibility_date: "2026-07-01",
-    main: "src/index.ts",
-});
+const CLOUDFLARE_CONFIG: string = [
+    "export default {",
+    "    worker: {",
+    '        name: "dev-cf-hmr",',
+    '        compatibilityDate: "2026-07-01",',
+    '        entrypoint: "./src/index.ts",',
+    "    },",
+    "};",
+].join("\n");
 
 describe("vite dev plugin with cloudflare", (): void => {
     let server: ViteDevServer | undefined;
@@ -47,7 +51,7 @@ describe("vite dev plugin with cloudflare", (): void => {
                 "};",
             ].join("\n"),
             extraFiles: {
-                "wrangler.jsonc": WRANGLER_CONFIG,
+                "cloudflare.config.ts": CLOUDFLARE_CONFIG,
             },
         });
 
@@ -147,7 +151,7 @@ describe("vite dev plugin with cloudflare", (): void => {
                     "};",
                 ].join("\n"),
                 extraFiles: {
-                    "wrangler.jsonc": WRANGLER_CONFIG,
+                    "cloudflare.config.ts": CLOUDFLARE_CONFIG,
                 },
             },
         );

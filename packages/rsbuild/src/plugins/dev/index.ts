@@ -299,7 +299,7 @@ const devPlugin = (opts: ResolvedOptions): RsbuildPlugin => {
                         port,
                     });
 
-                    return void 0;
+                    return;
                 }
 
                 // Live update

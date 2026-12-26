@@ -181,7 +181,7 @@ const devPlugin = (opts: ResolvedOptions): Plugin[] => {
         },
         configureServer: async (vite: ViteDevServer): Promise<void> => {
             // Cloudflare plugin handles HTTP routing and module loading itself
-            if (isCloudflare) return void 0;
+            if (isCloudflare) return;
 
             const serverModule: Record<string, unknown> =
                 await vite.ssrLoadModule(opts.entry);
