@@ -106,7 +106,7 @@ const buildPlugin = (opts: ResolvedOptions): Plugin[] => {
                 delete config.ssr.noExternal;
             }
 
-            if (build.bundle === "external") {
+            if (build.bundle === "external" && !isCloudflare) {
                 overrideConfig.ssr = {
                     ...overrideConfig.ssr,
                     external: true,

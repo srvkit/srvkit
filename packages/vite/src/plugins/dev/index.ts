@@ -260,6 +260,8 @@ const devPlugin = (opts: ResolvedOptions): Plugin[] => {
                     void reload(0);
                 }, 100);
             });
+
+            return void 0;
         },
     };
 

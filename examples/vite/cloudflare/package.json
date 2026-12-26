@@ -2,9 +2,9 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "vite dev",
-        "build": "vite build",
-        "deploy": "wrangler deploy"
+        "dev": "cf dev",
+        "build": "cf build",
+        "deploy": "cf deploy"
     },
     "dependencies": {
         "@srvkit/vite": "workspace:*",
@@ -12,7 +12,7 @@
     },
     "devDependencies": {
         "@cloudflare/vite-plugin": "catalog:test",
-        "vite": "catalog:dev",
-        "wrangler": "^4.176.0"
+        "cf": "^1.4.0",
+        "vite": "catalog:dev"
     }
 }

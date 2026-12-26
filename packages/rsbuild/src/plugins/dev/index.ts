@@ -333,6 +333,8 @@ const devPlugin = (opts: ResolvedOptions): RsbuildPlugin => {
                         // Unlink may fail if the import itself threw — file may not exist
                     }
                 }
+
+                return void 0;
             });
 
             api.onBeforeStartDevServer(({ server }): void => {

@@ -334,5 +334,49 @@ describe("cloudflare cooperation", (): void => {
 
             expect(input).toBe("virtual:srvkit");
         });
+
+        it("does not set ssr.external when CF plugin is present", (): void => {
+            const opts: ResolvedOptions = resolveHandlerOptions(tempDir);
+
+            const [, basePlugin]: [
+                Plugin,
+                Plugin & {
+                    config: (config: UserConfig) => UserConfig;
+                },
+            ] = buildPlugin(opts) as [
+                Plugin,
+                Plugin & {
+                    config: (config: UserConfig) => UserConfig;
+                },
+            ];
+
+            const result: UserConfig = basePlugin.config(
+                configWithCloudflare(),
+            );
+
+            expect(result.ssr?.external).toBeUndefined();
+        });
+
+        it("sets ssr.external when CF plugin is absent", (): void => {
+            const opts: ResolvedOptions = resolveHandlerOptions(tempDir);
+
+            const [, basePlugin]: [
+                Plugin,
+                Plugin & {
+                    config: (config: UserConfig) => UserConfig;
+                },
+            ] = buildPlugin(opts) as [
+                Plugin,
+                Plugin & {
+                    config: (config: UserConfig) => UserConfig;
+                },
+            ];
+
+            const result: UserConfig = basePlugin.config(
+                configWithoutCloudflare(),
+            );
+
+            expect(result.ssr?.external).toBe(true);
+        });
     });
 });

@@ -49,6 +49,8 @@ const writeHttpResponse = async ({
     };
 
     await stream();
+
+    return void 0;
 };
 
 export type { WriteHttpResponseOptions };
